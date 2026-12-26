@@ -13,6 +13,7 @@ int main() {
 		if (!std::getline(std::cin, input)) {
 			std::println("");
 			loop = false;
+		}
 		else if (input == "exit" || input.empty()) {
 			std::println("");
 			loop = false;

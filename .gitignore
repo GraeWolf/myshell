@@ -1,0 +1,20 @@
+# Compiled binary
+/myshell
+
+# Object and dependency files (for when we add a Makefile)
+*.o
+*.d
+*.out
+
+# Build directories (if you ever add one)
+build/
+
+# Neovim swap, backup, and undo files
+*.swp
+*.swo
+*~
+*.un~
+
+# C++ language server cache (e.g., clangd in Neovim)
+.cache/
+compile_commands.json

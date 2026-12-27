@@ -17,7 +17,6 @@ std::vector<std::string> tokenize(const std::string& line) {
 
 int main() {
 	bool loop{true};
-  std::vector<std::string> arguments;
 
 	while (loop) {
 		std::string input{};
@@ -27,12 +26,10 @@ int main() {
 			std::println("");
 			loop = false;
 		}
-		else if (input == "exit" || input.empty()) {
-			std::println("");
-			loop = false;
-		}
+    auto arguments = tokenize(input);
+		if (arguments.empty()) continue;
+    if (arguments[0] == "exit") break;
 		else {
-      arguments = tokenize(input);
       for (const auto& arg : arguments) {
         std::println("{}", arg);
       }

@@ -2,9 +2,22 @@
 #include <iostream>
 #include <string>
 #include <cstdio>
+#include <vector>
+#include <sstream>
+
+std::vector<std::string> tokenize(const std::string& line) {
+  std::istringstream iss(line);
+  std::string token{};
+  std::vector<std::string> tokens;
+  while (iss >> token) {
+    tokens.push_back(token);
+  }
+  return tokens;
+}
 
 int main() {
 	bool loop{true};
+  std::vector<std::string> arguments;
 
 	while (loop) {
 		std::string input{};
@@ -19,7 +32,10 @@ int main() {
 			loop = false;
 		}
 		else {
-			std::println("{}", input);
+      arguments = tokenize(input);
+      for (const auto& arg : arguments) {
+        std::println("{}", arg);
+      }
 		}
 	}
 
